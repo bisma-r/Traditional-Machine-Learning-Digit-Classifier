@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Draw a digit. Watch five classifiers think.</h1>
+  <p>Sketch any digit 0–9 in the canvas below. Your drawing is preprocessed
+     to MNIST format and fed to five trained models in real time.</p>
+</section>
+
+<section class="grid">
+  <div class="card">
+    <h2>1 · Drawing canvas</h2>
+    <canvas id="pad" width="280" height="280"></canvas>
+    <div class="controls">
+      <button id="predict-btn" class="primary">Predict</button>
+      <button id="clear-btn">Clear</button>
+      <label class="slider">
+        Brush
+        <input type="range" id="brush" min="8" max="32" value="18">
+      </label>
+      <label class="auto">
+        <input type="checkbox" id="auto-predict" checked> Predict as I draw
+      </label>
+    </div>
+    <p class="hint">Draw thick, centered strokes — like a marker on paper.</p>
+  </div>
+
+  <div class="card">
+    <h2>2 · Preprocessed input</h2>
+    <div class="preview-wrap">
+      <img id="preview" alt="28×28 preview"
+           src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='112' height='112'/>">
+      <p class="caption">28 × 28 grayscale, MNIST-style</p>
+    </div>
+    <h3>Top prediction</h3>
+    <div id="top-pred" class="top-pred">—</div>
+    <div id="consensus" class="consensus"></div>
+  </div>
+
+  <div class="card wide">
+    <h2>3 · Model predictions</h2>
+    <div id="models" class="model-grid">
+      {% for m in models %}
+        <div class="model-card" data-model="{{ m }}">
+          <div class="model-head">
+            <span class="model-name">{{ m }}</span>
+            <span class="model-time" data-time>—</span>
+          </div>
+          <div class="model-pred" data-pred>—</div>
+          <div class="bars" data-bars>
+            {% for i in range(10) %}
+              <div class="bar-row">
+                <span class="bar-label">{{ i }}</span>
+                <div class="bar"><div class="bar-fill" data-class="{{ i }}"></div></div>
+                <span class="bar-val" data-val="{{ i }}">—</span>
+              </div>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/canvas.js') }}"></script>
+{% endblock %}

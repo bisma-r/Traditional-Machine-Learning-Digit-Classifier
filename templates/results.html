@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Results dashboard</h1>
+  <p>Test-set performance of all five classifiers on a 2,000-image MNIST
+     test subset, using 324-dimensional HOG features.</p>
+</section>
+
+<section class="card">
+  <h2>Performance comparison</h2>
+  <div class="table-wrap">
+    <table class="metrics">
+      <thead>
+        <tr>
+          <th>Model</th>
+          <th>Accuracy</th>
+          <th>Precision</th>
+          <th>Recall</th>
+          <th>F1</th>
+          <th>AUC</th>
+          <th>Train (s)</th>
+          <th>Predict (s)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr class="{% if loop.first %}best{% endif %}">
+          <td><strong>{{ r.Model }}</strong></td>
+          <td>{{ '%.4f' % r.Accuracy }}</td>
+          <td>{{ '%.4f' % r.Precision }}</td>
+          <td>{{ '%.4f' % r.Recall }}</td>
+          <td>{{ '%.4f' % r.F1 }}</td>
+          <td>{{ '%.4f' % r.AUC }}</td>
+          <td>{{ '%.2f' % r['TrainTime(s)'] }}</td>
+          <td>{{ '%.2f' % r['PredictTime(s)'] }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Side-by-side comparison</h2>
+  <img class="figure" src="{{ url_for('figure_file', filename='comparison.png') }}"
+       alt="Comparison chart">
+</section>
+
+<section class="card">
+  <h2>Confusion matrices</h2>
+  <div class="cm-grid">
+    {% for m in models %}
+      <figure>
+        <img src="{{ url_for('figure_file', filename='cm_' ~ m ~ '.png') }}"
+             alt="Confusion matrix {{ m }}">
+        <figcaption>{{ m }}</figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="card">
+  <h2>Sample MNIST digits</h2>
+  <img class="figure narrow" src="{{ url_for('figure_file', filename='sample_digits.png') }}"
+       alt="MNIST sample grid">
+</section>
+{% endblock %}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}MNIST · Traditional ML Classifier Comparison{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="dot"></span>
+      <span class="brand-text">MNIST · Traditional ML</span>
+    </div>
+    <nav>
+      <a href="{{ url_for('index') }}"
+         class="{% if request.endpoint=='index' %}active{% endif %}">Draw &amp; Predict</a>
+      <a href="{{ url_for('results_page') }}"
+         class="{% if request.endpoint=='results_page' %}active{% endif %}">Results</a>
+    </nav>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <span>ML Lab Complex Computing Problem · May 2026</span>
+    <span>SVM · Random Forest · KNN · Naive Bayes · XGBoost</span>
+  </footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>
